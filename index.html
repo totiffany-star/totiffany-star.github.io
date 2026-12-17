@@ -3,11 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Darri + Tiffy &lt;3</title>
+  <title>Our Pixel Story</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
 
     :root {
+      --top-bar: #2a223c;
+      --tab-bg: #ffe0b2;
+      --tab-active: #fffaf0;
+      --card-bg: rgba(255, 250, 240, 0.90);
+      --border: #463250;
+      --accent: #b43c64;
+      --text: #2d1e32;
+      --muted: #5f4b66;
       --bg-top: #82c8ff;
       --bg-bottom: #d2f0ff;
       --hill-far: #78a885;
@@ -19,12 +27,6 @@
       --tower-shade: #cfc6b2;
       --tower-roof: #8b7d6b;
       --clock-glow: #fff8d6;
-      --card-bg: rgba(255, 250, 240, 0.92);
-      --border: #463250;
-      --accent: #ff82a9;
-      --accent-dark: #d95b82;
-      --text: #2d1e32;
-      --muted: #6b5275;
     }
 
     body[data-sky="morning"] {
@@ -64,7 +66,7 @@
       --hill-near: #1e332b;
       --grass: #234632;
       --grass-dark: #183022;
-      --dirt: #3d2d22;
+      --dirt: #2d231e;
       --tower-stone: #8f8a96;
       --tower-shade: #6b6673;
       --tower-roof: #4a4552;
@@ -73,36 +75,36 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: 'VT323', monospace;
+      font-family: 'Courier New', Courier, monospace;
       color: var(--text);
       background: linear-gradient(to bottom, var(--bg-top), var(--bg-bottom));
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       overflow-x: hidden;
-      transition: background 0.6s ease;
+      transition: background 0.5s ease;
     }
 
     /* ---- CELESTIAL & STARS ---- */
     .celestial {
       position: fixed;
-      top: 40px;
-      right: 10%;
-      width: 56px;
-      height: 56px;
+      top: 90px;
+      right: 8%;
+      width: 44px;
+      height: 44px;
       background: #ffeb78;
-      box-shadow: 0 0 0 6px rgba(255, 235, 120, 0.35);
       pointer-events: none;
       z-index: 0;
     }
     body[data-sky="night"] .celestial {
+      width: 36px;
+      height: 36px;
       background: #fff5c8;
-      box-shadow: 0 0 22px rgba(255, 245, 200, 0.7);
+      box-shadow: 0 0 18px rgba(255, 245, 200, 0.7);
     }
     body[data-sky="sunset"] .celestial {
-      top: 120px;
+      top: 40%;
       background: #ff9d5c;
-      box-shadow: 0 0 24px rgba(255, 157, 92, 0.6);
     }
     .star {
       position: fixed;
@@ -119,79 +121,76 @@
     }
     @keyframes twinkle { from { opacity: 0.25; } to { opacity: 1; } }
 
-    /* ---- HEADER & ORIGINAL PIXEL TABS ---- */
-    header {
-      position: relative;
-      z-index: 10;
-      max-width: 960px;
-      width: 100%;
-      margin: 24px auto 0;
-      padding: 0 16px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-    }
+    /* ---- JAVA SWING-STYLE TOP BAR ---- */
     .top-bar {
-      width: 100%;
+      position: relative;
+      z-index: 20;
+      background: var(--top-bar);
+      color: #fff;
+      padding: 8px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
-      background: var(--card-bg);
-      border: 4px solid var(--border);
-      padding: 14px 20px;
-      box-shadow: 6px 6px 0 rgba(70, 50, 80, 0.25);
+      gap: 10px;
+      font-size: 13px;
+      font-weight: bold;
     }
-    .brand {
-      font-family: 'Press Start 2P', monospace;
-      font-size: 16px;
-      color: var(--accent-dark);
-      text-shadow: 2px 2px 0 #ffe3ec;
+    .top-bar-title {
+      font-size: 14px;
+      letter-spacing: 0.5px;
     }
-    .controls {
+    .top-controls {
       display: flex;
-      gap: 8px;
+      align-items: center;
+      gap: 10px;
       flex-wrap: wrap;
     }
-    .pixel-select {
-      font-family: 'VT323', monospace;
-      font-size: 19px;
-      border: 3px solid var(--border);
+    .top-controls label {
+      color: #fff;
+      font-size: 12px;
+      font-weight: bold;
+    }
+    .swing-select {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 3px 6px;
+      border: 2px solid #b5a8c9;
       background: #fff;
-      color: var(--text);
-      padding: 3px 8px;
+      color: #2d1e32;
       cursor: pointer;
-      box-shadow: 3px 3px 0 rgba(70, 50, 80, 0.2);
     }
 
-    nav.tabs {
+    /* ---- JTABBEDPANE-STYLE TABS ---- */
+    .tab-strip {
+      position: relative;
+      z-index: 15;
+      background: rgba(255, 224, 178, 0.92);
+      border-bottom: 3px solid var(--border);
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
+      padding: 6px 12px 0;
+      gap: 4px;
     }
     .tab-btn {
-      font-family: 'Press Start 2P', monospace;
-      font-size: 11px;
-      padding: 12px 18px;
-      background: var(--card-bg);
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 14px;
+      font-weight: bold;
       color: var(--text);
-      border: 4px solid var(--border);
+      background: var(--tab-bg);
+      border: 2px solid var(--border);
+      border-bottom: none;
+      padding: 7px 18px;
       cursor: pointer;
-      box-shadow: 4px 4px 0 rgba(70, 50, 80, 0.25);
-      transition: transform 0.1s ease, background 0.15s ease;
+      border-radius: 4px 4px 0 0;
     }
-    .tab-btn:hover {
-      background: #ffeef3;
-      transform: translateY(-2px);
-    }
+    .tab-btn:hover { background: #ffeed2; }
     .tab-btn.active {
-      background: var(--accent);
-      color: #fff;
-      transform: translateY(1px);
-      box-shadow: 2px 2px 0 rgba(70, 50, 80, 0.35);
+      background: var(--tab-active);
+      color: var(--accent);
+      margin-bottom: -3px;
+      padding-bottom: 10px;
     }
 
     /* ---- MAIN CONTENT ---- */
@@ -200,154 +199,114 @@
       z-index: 5;
       flex: 1;
       width: 100%;
-      max-width: 960px;
-      margin: 20px auto 250px;
-      padding: 0 16px;
+      max-width: 860px;
+      margin: 0 auto 245px;
+      padding: 20px 16px;
     }
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
 
-    .card {
+    .swing-card {
       background: var(--card-bg);
       border: 4px solid var(--border);
-      padding: 22px;
-      margin-bottom: 20px;
-      box-shadow: 6px 6px 0 rgba(70, 50, 80, 0.25);
+      padding: 22px 28px;
+      margin-bottom: 18px;
     }
-    .card-title {
-      font-family: 'Press Start 2P', monospace;
-      font-size: 13px;
-      color: var(--accent-dark);
+    .home-center {
+      text-align: center;
+      max-width: 560px;
+      margin: 40px auto 0;
+    }
+    .home-title {
+      font-size: 28px;
+      font-weight: bold;
       margin-bottom: 14px;
     }
-
-    .timer-big {
-      font-size: 40px;
-      color: var(--text);
-      text-align: center;
-      margin: 8px 0 4px;
-    }
-    .timer-sub {
-      text-align: center;
-      font-size: 22px;
-      color: var(--muted);
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 14px;
-      margin-bottom: 20px;
-    }
-    .stat-tile {
-      background: var(--card-bg);
-      border: 4px solid var(--border);
-      padding: 16px;
-      text-align: center;
-      box-shadow: 5px 5px 0 rgba(70, 50, 80, 0.22);
-    }
-    .stat-tile .num {
-      font-size: 42px;
-      color: var(--accent-dark);
-      line-height: 1;
-    }
-    .stat-tile .lbl {
+    .home-timer {
       font-size: 20px;
-      color: var(--muted);
-      margin-top: 4px;
+      font-weight: bold;
+      color: var(--accent);
+      line-height: 1.5;
     }
 
-    .two-col {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 16px;
+    .section-heading {
+      font-size: 16px;
+      font-weight: bold;
+      margin-bottom: 12px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 6px;
+    }
+
+    .swing-btn {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 13px;
+      font-weight: bold;
+      background: var(--tab-bg);
+      color: var(--text);
+      border: 2px solid var(--border);
+      padding: 8px 14px;
+      cursor: pointer;
+    }
+    .swing-btn:hover { background: #ffd294; }
+    .btn-del {
+      background: #ffd6d6;
+      padding: 4px 8px;
+      font-size: 11px;
     }
 
     input, textarea {
-      font-family: 'VT323', monospace;
-      font-size: 21px;
-      border: 3px solid var(--border);
-      padding: 8px 10px;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 13px;
+      border: 2px solid var(--border);
+      padding: 6px 8px;
       width: 100%;
       background: #fff;
       color: var(--text);
     }
-    input:focus, textarea:focus {
-      outline: 3px solid #ffc9da;
+    .form-grid { display: grid; gap: 10px; }
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      align-items: end;
     }
-    label {
-      font-size: 21px;
-      color: var(--muted);
+    .field-label {
+      font-size: 13px;
+      font-weight: bold;
       display: grid;
       gap: 4px;
     }
-    .form-grid { display: grid; gap: 12px; }
-    .form-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
-      align-items: end;
-    }
 
-    .btn {
-      font-family: 'Press Start 2P', monospace;
-      font-size: 11px;
-      padding: 12px 16px;
-      border: 3px solid var(--border);
-      background: var(--accent);
-      color: #fff;
-      cursor: pointer;
-      box-shadow: 3px 3px 0 rgba(70, 50, 80, 0.3);
-    }
-    .btn:hover { background: var(--accent-dark); }
-    .btn-del {
-      font-size: 9px;
-      padding: 6px 8px;
-      background: #ff6b6b;
-    }
-
-    .diary-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 16px;
-      margin-top: 12px;
-    }
-    .diary-card {
-      border: 3px solid var(--border);
-      background: #fff;
-      overflow: hidden;
+    .diary-list { display: grid; gap: 10px; margin-top: 12px; }
+    .diary-row {
       display: flex;
-      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+      background: #fffaf0;
+      border: 2px solid var(--border);
+      padding: 10px;
     }
-    .diary-card img {
-      width: 100%;
-      height: 160px;
+    .diary-row img {
+      width: 68px;
+      height: 68px;
       object-fit: cover;
-      border-bottom: 3px solid var(--border);
+      border: 2px solid var(--border);
+      flex-shrink: 0;
     }
-    .diary-body { padding: 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
-    .diary-body h3 { font-family: 'Press Start 2P', monospace; font-size: 11px; color: var(--accent-dark); }
-    .diary-body small { font-size: 18px; color: var(--muted); }
-    .diary-body p { font-size: 20px; line-height: 1.25; flex: 1; }
+    .diary-row-text { flex: 1; font-size: 13px; line-height: 1.4; }
 
-    .cal-list { list-style: none; display: grid; gap: 10px; }
+    .cal-list { list-style: none; display: grid; gap: 8px; margin-top: 12px; }
     .cal-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 8px;
-      padding: 10px 14px;
-      border: 3px solid var(--border);
-      background: #fff;
-      font-size: 22px;
-    }
-    .badge {
-      background: #ffe3ec;
-      color: var(--accent-dark);
+      background: #fffaf0;
       border: 2px solid var(--border);
-      padding: 2px 8px;
-      font-size: 18px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-weight: bold;
     }
 
     /* ---- PIXEL STAGE WITH BIGGER CAMPANILE ON THE LEFT ---- */
@@ -356,7 +315,7 @@
       bottom: 0;
       left: 0;
       right: 0;
-      height: 240px;
+      height: 230px;
       z-index: 15;
       cursor: pointer;
       overflow: hidden;
@@ -364,125 +323,49 @@
     }
 
     .hill-far {
-      position: absolute;
-      bottom: 52px;
-      left: -5%;
-      width: 110%;
-      height: 76px;
+      position: absolute; bottom: 52px; left: -5%; width: 110%; height: 74px;
       background: var(--hill-far);
-      border-top: 3px solid rgba(0, 0, 0, 0.12);
       clip-path: polygon(0% 100%, 0% 55%, 14% 35%, 28% 50%, 46% 20%, 62% 45%, 78% 28%, 92% 42%, 100% 30%, 100% 100%);
     }
     .hill-near {
-      position: absolute;
-      bottom: 52px;
-      left: -5%;
-      width: 110%;
-      height: 50px;
+      position: absolute; bottom: 52px; left: -5%; width: 110%; height: 48px;
       background: var(--hill-near);
       clip-path: polygon(0% 100%, 0% 60%, 18% 32%, 35% 58%, 54% 28%, 72% 52%, 88% 30%, 100% 48%, 100% 100%);
     }
 
-    /* Bigger Campanile positioned on the LEFT */
+    /* Bigger Campanile on the LEFT */
     .campanile {
-      position: absolute;
-      bottom: 52px;
-      left: 6%;
-      width: 56px;
-      height: 184px;
-      pointer-events: none;
-      z-index: 2;
+      position: absolute; bottom: 52px; left: 6%; width: 56px; height: 180px;
+      pointer-events: none; z-index: 2;
     }
-    .camp-spire {
-      position: absolute;
-      top: 0;
-      left: 25px;
-      width: 6px;
-      height: 16px;
-      background: var(--tower-roof);
-    }
-    .camp-roof {
-      position: absolute;
-      top: 14px;
-      left: 10px;
-      width: 36px;
-      height: 24px;
-      background: var(--tower-roof);
-      clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
-    }
+    .camp-spire { position: absolute; top: 0; left: 25px; width: 6px; height: 16px; background: var(--tower-roof); }
+    .camp-roof { position: absolute; top: 14px; left: 10px; width: 36px; height: 24px; background: var(--tower-roof); clip-path: polygon(50% 0%, 100% 100%, 0% 100%); }
     .camp-belfry {
-      position: absolute;
-      top: 38px;
-      left: 6px;
-      width: 44px;
-      height: 24px;
-      background: var(--tower-stone);
-      border-left: 3px solid var(--border);
-      border-right: 3px solid var(--border);
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
-      padding: 3px;
+      position: absolute; top: 38px; left: 6px; width: 44px; height: 24px;
+      background: var(--tower-stone); border-left: 3px solid var(--border); border-right: 3px solid var(--border);
+      display: flex; justify-content: space-around; align-items: center; padding: 3px;
     }
     .belfry-arch { width: 7px; height: 14px; background: #403845; }
     body[data-sky="night"] .belfry-arch { background: #ffe08a; box-shadow: 0 0 6px #ffe08a; }
     .camp-shaft {
-      position: absolute;
-      top: 62px;
-      left: 10px;
-      width: 36px;
-      height: 108px;
+      position: absolute; top: 62px; left: 10px; width: 36px; height: 104px;
       background: linear-gradient(to right, var(--tower-stone) 65%, var(--tower-shade) 65%);
-      border-left: 3px solid var(--border);
-      border-right: 3px solid var(--border);
+      border-left: 3px solid var(--border); border-right: 3px solid var(--border);
     }
-    .camp-clock {
-      position: absolute;
-      top: 72px;
-      left: 18px;
-      width: 20px;
-      height: 20px;
-      background: var(--clock-glow);
-      border: 3px solid var(--border);
-    }
+    .camp-clock { position: absolute; top: 72px; left: 18px; width: 20px; height: 20px; background: var(--clock-glow); border: 3px solid var(--border); }
     body[data-sky="night"] .camp-clock { background: #fff2a8; box-shadow: 0 0 12px #ffe680; }
-    .camp-window {
-      position: absolute;
-      left: 23px;
-      width: 10px;
-      height: 12px;
-      background: #4a4252;
-    }
+    .camp-window { position: absolute; left: 23px; width: 10px; height: 12px; background: #4a4252; }
     body[data-sky="night"] .camp-window { background: #ffd97d; }
-    .camp-base {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 56px;
-      height: 20px;
-      background: var(--tower-shade);
-      border: 3px solid var(--border);
-      border-bottom: none;
-    }
+    .camp-base { position: absolute; bottom: 0; left: 0; width: 56px; height: 20px; background: var(--tower-shade); border: 3px solid var(--border); border-bottom: none; }
 
-    /* Trees, Bushes & Flowers */
     .tree { position: absolute; bottom: 52px; width: 40px; height: 76px; pointer-events: none; z-index: 1; }
     .tree .trunk { position: absolute; bottom: 0; left: 16px; width: 8px; height: 28px; background: #6b4931; border-left: 2px solid #4a3120; }
-    .tree .canopy {
-      position: absolute; bottom: 24px; left: 4px; width: 32px; height: 30px; background: #3d7d47;
-      box-shadow: -6px 8px 0 #31663a, 6px 8px 0 #31663a, 0px -10px 0 #4d9655;
-    }
+    .tree .canopy { position: absolute; bottom: 24px; left: 4px; width: 32px; height: 30px; background: #3d7d47; box-shadow: -6px 8px 0 #31663a, 6px 8px 0 #31663a, 0px -10px 0 #4d9655; }
     body[data-sky="sunset"] .tree .canopy { background: #386646; box-shadow: -6px 8px 0 #2b4f36, 6px 8px 0 #2b4f36, 0px -10px 0 #4c7d55; }
     body[data-sky="night"] .tree .canopy { background: #1a3827; box-shadow: -6px 8px 0 #12261b, 6px 8px 0 #12261b, 0px -10px 0 #244a34; }
 
-    .ground-grass {
-      position: absolute; bottom: 28px; left: 0; right: 0; height: 26px;
-      background: var(--grass); border-top: 3px solid var(--border); box-shadow: inset 0 -6px 0 var(--grass-dark);
-    }
-    .ground-dirt {
-      position: absolute; bottom: 0; left: 0; right: 0; height: 28px;
-      background: var(--dirt); border-top: 3px solid var(--border);
-    }
+    .ground-grass { position: absolute; bottom: 28px; left: 0; right: 0; height: 26px; background: var(--grass); border-top: 3px solid var(--border); box-shadow: inset 0 -6px 0 var(--grass-dark); }
+    .ground-dirt { position: absolute; bottom: 0; left: 0; right: 0; height: 28px; background: var(--dirt); border-top: 3px solid var(--border); }
     .bush { position: absolute; bottom: 48px; width: 28px; height: 16px; background: #3b8045; border: 2px solid var(--border); border-bottom: none; pointer-events: none; z-index: 2; }
     body[data-sky="night"] .bush { background: #1d3d2b; }
     .flower { position: absolute; bottom: 46px; width: 6px; height: 6px; pointer-events: none; z-index: 2; }
@@ -491,8 +374,7 @@
     /* Picnic & Sleep */
     #picnic-blanket {
       position: absolute; bottom: 24px; left: 54%; transform: translateX(-50%);
-      width: 112px; height: 22px;
-      background: repeating-linear-gradient(90deg, #e05353 0 14px, #fff5f5 14px 28px);
+      width: 112px; height: 22px; background: repeating-linear-gradient(90deg, #e05353 0 14px, #fff5f5 14px 28px);
       border: 2px solid var(--border); z-index: 3; display: none;
     }
     body[data-sky="day"] #picnic-blanket { display: block; }
@@ -513,10 +395,7 @@
     body[data-sky="night"] #zzz { display: block; }
 
     /* Sprites & Donut */
-    .sprite {
-      position: absolute; bottom: 24px; width: 28px; height: 54px;
-      z-index: 4; transition: transform 0.3s ease;
-    }
+    .sprite { position: absolute; bottom: 24px; width: 28px; height: 54px; z-index: 4; transition: transform 0.3s ease; }
     .sprite .hair { position: absolute; top: 0; left: 2px; width: 24px; height: 12px; background: #3c281e; }
     .sprite .face { position: absolute; top: 12px; left: 4px; width: 20px; height: 14px; background: #ffdcba; }
     .sprite .eye { position: absolute; top: 17px; width: 3px; height: 4px; background: #000; }
@@ -532,26 +411,18 @@
       border-radius: 50%; background: #ff8fb8; border: 2px solid #8a562e;
       box-shadow: inset 0 0 0 2px #ff8fb8; z-index: 5;
     }
-    .donut::before {
-      content: ""; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-      width: 4px; height: 4px; border-radius: 50%; background: var(--grass);
-    }
-    .donut::after {
-      content: ""; position: absolute; top: 2px; left: 2px; width: 2px; height: 2px;
-      background: #fff59d; box-shadow: 5px 1px 0 #80deea, 2px 6px 0 #fff;
-    }
+    .donut::before { content: ""; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 4px; height: 4px; border-radius: 50%; background: var(--grass); }
+    .donut::after { content: ""; position: absolute; top: 2px; left: 2px; width: 2px; height: 2px; background: #fff59d; box-shadow: 5px 1px 0 #80deea, 2px 6px 0 #fff; }
 
     body[data-sky="night"] .sprite.sleeping { transform: rotate(-90deg); }
     body[data-sky="night"] .sprite.sleeping .eye { height: 2px; top: 18px; }
 
     #bubble {
-      position: absolute; bottom: 88px; background: #fff; border: 2px solid var(--border);
-      border-radius: 6px; padding: 2px 10px; font-family: 'VT323', monospace; font-size: 19px;
+      position: absolute; bottom: 88px; background: #fff; border: 2px solid #000;
+      padding: 3px 8px; font-family: 'Courier New', monospace; font-size: 12px; font-weight: bold;
       display: none; white-space: nowrap; z-index: 6;
     }
-    #heart {
-      position: absolute; bottom: 84px; color: #ff4678; font-size: 20px; display: none; z-index: 6;
-    }
+    #heart { position: absolute; bottom: 84px; color: #ff4678; font-size: 20px; display: none; z-index: 6; }
 
     /* ---- HOLIDAY FEATURES ---- */
     .santa-hat { display: none; position: absolute; top: -12px; left: 0; width: 28px; height: 14px; z-index: 6; pointer-events: none; }
@@ -562,14 +433,8 @@
 
     .xmas-lights { display: none; position: absolute; inset: 0; pointer-events: none; z-index: 5; }
     body[data-holiday="christmas"] .xmas-lights { display: block; }
-    .xmas-bulb {
-      position: absolute; width: 7px; height: 7px; border-radius: 50%;
-      animation: xmasBlink 1.2s infinite alternate;
-    }
-    @keyframes xmasBlink {
-      0% { opacity: 0.45; transform: scale(0.9); }
-      100% { opacity: 1; transform: scale(1.2); box-shadow: 0 0 8px currentColor; }
-    }
+    .xmas-bulb { position: absolute; width: 7px; height: 7px; border-radius: 50%; animation: xmasBlink 1.2s infinite alternate; }
+    @keyframes xmasBlink { 0% { opacity: 0.45; transform: scale(0.9); } 100% { opacity: 1; transform: scale(1.2); box-shadow: 0 0 8px currentColor; } }
 
     .shirt-heart { display: none; position: absolute; top: 30px; left: 9px; color: #ff2e63; font-size: 11px; line-height: 1; z-index: 6; pointer-events: none; }
     body[data-holiday="valentines"] .shirt-heart { display: block; }
@@ -577,23 +442,12 @@
     body[data-holiday="valentines"] .floating-vheart { display: block; }
     @keyframes vfloat { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: 1; } 85% { opacity: 0.9; } 100% { transform: translateY(-150px); opacity: 0; } }
 
-    body[data-holiday="halloween"] .sprite .hair {
-      background: #1e90ff !important; height: 16px; top: -4px; left: -2px; width: 32px;
-      box-shadow: -4px 2px 0 #1873cc, 4px 2px 0 #1873cc;
-    }
+    body[data-holiday="halloween"] .sprite .hair { background: #1e90ff !important; height: 16px; top: -4px; left: -2px; width: 32px; box-shadow: -4px 2px 0 #1873cc, 4px 2px 0 #1873cc; }
     body[data-holiday="halloween"] .sprite .shirt { background: #e53935 !important; }
-    .thing-badge {
-      display: none; position: absolute; top: 29px; left: 8px; width: 12px; height: 12px;
-      border-radius: 50%; background: #fff; color: #111;
-      font-family: 'Press Start 2P', monospace; font-size: 7px;
-      align-items: center; justify-content: center; z-index: 6; pointer-events: none;
-    }
+    .thing-badge { display: none; position: absolute; top: 29px; left: 8px; width: 12px; height: 12px; border-radius: 50%; background: #fff; color: #111; font-family: 'Press Start 2P', monospace; font-size: 7px; align-items: center; justify-content: center; z-index: 6; pointer-events: none; }
     body[data-holiday="halloween"] .thing-badge { display: flex; }
 
-    .jackolantern {
-      display: none; position: absolute; bottom: 48px; width: 22px; height: 18px;
-      background: #ff7518; border: 2px solid var(--border); border-radius: 4px; z-index: 3; pointer-events: none;
-    }
+    .jackolantern { display: none; position: absolute; bottom: 48px; width: 22px; height: 18px; background: #ff7518; border: 2px solid var(--border); border-radius: 4px; z-index: 3; pointer-events: none; }
     .jackolantern::before { content: ""; position: absolute; top: -5px; left: 7px; width: 4px; height: 5px; background: #2e7d32; }
     .jackolantern::after { content: ""; position: absolute; top: 5px; left: 4px; width: 4px; height: 4px; background: #ffeb3b; box-shadow: 6px 0 0 #ffeb3b, 2px 6px 0 #ffeb3b, 5px 6px 0 #ffeb3b; }
     body[data-holiday="halloween"] .jackolantern { display: block; }
@@ -613,136 +467,107 @@
 
   <div class="celestial"></div>
 
-  <header>
-    <div class="top-bar">
-      <div class="brand" id="nav-brand">Darri + Tiffy</div>
-      <div class="controls">
-        <select id="sky-select" class="pixel-select" title="Sky Lighting">
-          <option value="auto">Sky: Auto</option>
-          <option value="morning">Morning</option>
-          <option value="day">Day (Picnic)</option>
-          <option value="sunset">Sunset</option>
-          <option value="night">Night (Sleep)</option>
-        </select>
-        <select id="holiday-select" class="pixel-select" title="Holiday Theme">
-          <option value="auto">Holiday: Auto</option>
-          <option value="none">None</option>
-          <option value="christmas">Christmas</option>
-          <option value="valentines">Valentine's</option>
-          <option value="halloween">Halloween</option>
-          <option value="thanksgiving">Thanksgiving</option>
-        </select>
-      </div>
+  <!-- Dark Plum Top Bar (matching your Java code) -->
+  <div class="top-bar">
+    <div class="top-bar-title">Our Pixel Story</div>
+    <div class="top-controls">
+      <label for="sky-select">Sky Lighting:</label>
+      <select id="sky-select" class="swing-select">
+        <option value="auto">AUTO</option>
+        <option value="morning">MORNING</option>
+        <option value="day">DAY</option>
+        <option value="sunset">SUNSET</option>
+        <option value="night">NIGHT</option>
+      </select>
+      <label for="holiday-select">Holiday:</label>
+      <select id="holiday-select" class="swing-select">
+        <option value="auto">AUTO</option>
+        <option value="none">NONE</option>
+        <option value="christmas">CHRISTMAS</option>
+        <option value="valentines">VALENTINE'S</option>
+        <option value="halloween">HALLOWEEN</option>
+        <option value="thanksgiving">THANKSGIVING</option>
+      </select>
     </div>
+  </div>
 
-    <nav class="tabs">
-      <button class="tab-btn active" data-tab="home">Home</button>
-      <button class="tab-btn" data-tab="diary">Diary</button>
-      <button class="tab-btn" data-tab="calendar">Calendar</button>
-      <button class="tab-btn" data-tab="settings">Settings</button>
-    </nav>
-  </header>
+  <!-- Warm Peach JTabbedPane-Style Tabs -->
+  <nav class="tab-strip">
+    <button class="tab-btn active" data-tab="home">Home</button>
+    <button class="tab-btn" data-tab="diary">Diary</button>
+    <button class="tab-btn" data-tab="calendar">Calendar</button>
+    <button class="tab-btn" data-tab="settings">Settings</button>
+  </nav>
 
   <main>
+    <!-- HOME -->
     <section id="tab-home" class="tab-panel active">
-      <div class="card">
-        <div class="card-title" style="text-align:center;">Our Relationship Timer</div>
-        <div class="timer-big" id="hero-sub">Loading...</div>
-        <div class="timer-sub" id="hero-names">Darri &amp; Tiffy</div>
-      </div>
-
-      <div class="stats-grid">
-        <div class="stat-tile">
-          <div class="num" id="stat-days">0</div>
-          <div class="lbl">Days Together</div>
-        </div>
-        <div class="stat-tile">
-          <div class="num" id="stat-memories">0</div>
-          <div class="lbl">Diary Memories</div>
-        </div>
-        <div class="stat-tile">
-          <div class="num" id="stat-next-date">--</div>
-          <div class="lbl">Next Special Date</div>
-        </div>
-      </div>
-
-      <div class="two-col">
-        <div class="card">
-          <div class="card-title">Latest Memory</div>
-          <div id="home-latest-memory" style="font-size:21px;color:var(--muted);">Add your first memory in the Diary tab!</div>
-        </div>
-        <div class="card">
-          <div class="card-title">Upcoming Dates</div>
-          <ul id="home-upcoming-dates" class="cal-list"></ul>
-        </div>
+      <div class="swing-card home-center">
+        <div class="home-title">Our Pixel Story</div>
+        <div class="home-timer" id="timer-display">Loading...</div>
       </div>
     </section>
 
+    <!-- DIARY -->
     <section id="tab-diary" class="tab-panel">
-      <div class="card">
-        <div class="card-title">Add a New Memory</div>
+      <div class="swing-card">
+        <div class="section-heading">Diary Memories</div>
         <div class="form-grid">
           <div class="form-row">
-            <label>Title <input type="text" id="diary-title" placeholder="e.g. Coffee Date" /></label>
-            <label>Date <input type="date" id="diary-date" /></label>
+            <label class="field-label">Memory Title <input type="text" id="diary-title" placeholder="e.g. First Coffee Date" /></label>
+            <label class="field-label">Date <input type="date" id="diary-date" /></label>
           </div>
-          <label>Note <textarea id="diary-note" rows="2" placeholder="Write a little note about today..."></textarea></label>
+          <label class="field-label">Short Note <textarea id="diary-note" rows="2" placeholder="Write a short note..."></textarea></label>
           <div class="form-row">
-            <label>Photo <input type="file" id="diary-photo" accept="image/*" /></label>
-            <button class="btn" id="add-diary-btn">+ Save Memory</button>
+            <label class="field-label">Photo <input type="file" id="diary-photo" accept="image/*" /></label>
+            <button class="swing-btn" id="add-diary-btn">+ Add Memory &amp; Photo</button>
           </div>
         </div>
-      </div>
-
-      <div class="card">
-        <div class="card-title">Our Scrapbook</div>
-        <div class="diary-grid" id="diary-grid"></div>
+        <div class="diary-list" id="diary-list"></div>
       </div>
     </section>
 
+    <!-- CALENDAR -->
     <section id="tab-calendar" class="tab-panel">
-      <div class="card">
-        <div class="card-title">Add a Special Date</div>
+      <div class="swing-card">
+        <div class="section-heading">Special Dates</div>
         <div class="form-row">
-          <label>Date <input type="date" id="cal-date" /></label>
-          <label>Event Name <input type="text" id="cal-label" placeholder="e.g. Anniversary" /></label>
-          <button class="btn" id="add-cal-btn">+ Add Date</button>
+          <label class="field-label">Date <input type="date" id="cal-date" /></label>
+          <label class="field-label">Event Name <input type="text" id="cal-label" placeholder="e.g. Anniversary" /></label>
+          <button class="swing-btn" id="add-cal-btn">+ Add Special Date</button>
         </div>
-      </div>
-
-      <div class="card">
-        <div class="card-title">Special Dates</div>
         <ul class="cal-list" id="cal-list"></ul>
       </div>
     </section>
 
+    <!-- SETTINGS -->
     <section id="tab-settings" class="tab-panel">
-      <div class="card">
-        <div class="card-title">Customize Site &amp; Characters</div>
+      <div class="swing-card">
+        <div class="section-heading">Settings &amp; Character Talking</div>
         <div class="form-grid">
           <div class="form-row">
-            <label>Your Name <input type="text" id="set-name1" /></label>
-            <label>Partner's Name <input type="text" id="set-name2" /></label>
-            <label>Anniversary Date <input type="date" id="set-anniv" /></label>
+            <label class="field-label">Your Name <input type="text" id="set-name1" /></label>
+            <label class="field-label">Partner's Name <input type="text" id="set-name2" /></label>
           </div>
           <div class="form-row">
-            <label>Your Outfit Color <input type="color" id="set-color1" style="height:44px;padding:4px;" /></label>
-            <label>Partner's Outfit Color <input type="color" id="set-color2" style="height:44px;padding:4px;" /></label>
+            <label class="field-label">Anniversary Date <input type="date" id="set-anniv" /></label>
+            <label class="field-label">Outfit 1 Color <input type="color" id="set-color1" style="height:36px;padding:2px;" /></label>
+            <label class="field-label">Outfit 2 Color <input type="color" id="set-color2" style="height:36px;padding:2px;" /></label>
           </div>
-          <label>Character Speech Bubble Phrases (one per line)
-            <textarea id="set-quotes" rows="4" placeholder="Type whatever you want them to say, one per line..."></textarea>
+          <label class="field-label">What the Characters Say (one phrase per line):
+            <textarea id="set-quotes" rows="4" placeholder="Type whatever you want them to say..."></textarea>
           </label>
-          <button class="btn" id="save-settings-btn">Save Settings</button>
+          <button class="swing-btn" id="save-settings-btn">Save Settings</button>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- Interactive Pixel Stage with Bigger Campanile on the LEFT -->
   <div id="stage" title="Click us!">
     <div class="hill-far"></div>
     <div class="hill-near"></div>
 
-    <!-- Bigger Campanile on the LEFT -->
     <div class="campanile">
       <div class="camp-spire"></div>
       <div class="camp-roof"></div>
@@ -815,27 +640,17 @@
   </div>
 
   <script>
-    const DEFAULT_QUOTES = [
-      "I love u!",
-      "Cuddle?",
-      "Got us a donut!",
-      "Meet at the Campanile!",
-      "Picnic time!",
-      "<3"
-    ];
-
+    const DEFAULT_QUOTES = ["I love u!", "Cuddle?", "Pizza later?", "Got us a donut!", "Cute!!", "Missing u!", "<3"];
     const DEFAULT_STATE = {
-      name1: "Darri",
-      name2: "Tiffy",
+      name1: "Me",
+      name2: "Him",
       anniversary: "2024-06-14",
       color1: "#ff82a9",
       color2: "#73b4ff",
       sky: "auto",
       holiday: "auto",
       quotes: DEFAULT_QUOTES,
-      diary: [
-        { id: 1, title: "First Coffee Date", date: "2026-11-16", note: "We talked for 3 hours straight!", photo: "" }
-      ],
+      diary: [{ id: 1, title: "First Coffee Date", date: "2026-11-16", note: "We talked for 3 hours straight!", photo: "" }],
       dates: [
         { id: 1, date: "2026-06-14", label: "Our Anniversary" },
         { id: 2, date: "2027-02-14", label: "Valentine's Day" }
@@ -846,7 +661,7 @@
     if (!Array.isArray(state.quotes) || state.quotes.length === 0) state.quotes = DEFAULT_QUOTES;
     const saveState = () => localStorage.setItem("ourPixelStory", JSON.stringify(state));
 
-    // ---- CAMPUS SCENERY (avoiding left Campanile area) ----
+    // Campus Scenery
     const scenery = document.getElementById("campus-scenery");
     [18, 29, 41, 66, 78, 90].forEach((pct, i) => {
       const tree = document.createElement("div");
@@ -871,7 +686,7 @@
       scenery.appendChild(fl);
     }
 
-    // ---- VALENTINE'S FLOATING HEARTS ----
+    // Valentine's floating hearts
     const holScenery = document.getElementById("holiday-scenery");
     for (let i = 0; i < 12; i++) {
       const vh = document.createElement("div");
@@ -883,7 +698,7 @@
       holScenery.appendChild(vh);
     }
 
-    // ---- STARS ----
+    // Stars
     for (let i = 0; i < 36; i++) {
       const s = document.createElement("div");
       s.className = "star";
@@ -893,18 +708,17 @@
       document.body.appendChild(s);
     }
 
-    // ---- TABS ----
+    // Tabs
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
-        const tab = btn.dataset.tab;
         document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
         document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
         btn.classList.add("active");
-        document.getElementById("tab-" + tab).classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
       });
     });
 
-    // ---- SKY & HOLIDAY ----
+    // Sky & Holiday
     const skySelect = document.getElementById("sky-select");
     skySelect.value = state.sky || "auto";
     let currentSky = "day";
@@ -923,8 +737,7 @@
     const holidaySelect = document.getElementById("holiday-select");
     holidaySelect.value = state.holiday || "auto";
     function detectHoliday() {
-      const now = new Date();
-      const m = now.getMonth() + 1, d = now.getDate();
+      const now = new Date(), m = now.getMonth() + 1, d = now.getDate();
       if (m === 12) return "christmas";
       if (m === 2 && d <= 14) return "valentines";
       if (m === 10 && d >= 15) return "halloween";
@@ -937,7 +750,7 @@
     holidaySelect.addEventListener("change", () => { state.holiday = holidaySelect.value; saveState(); applyHoliday(); });
     applyHoliday();
 
-    // ---- SETTINGS & TIMER ----
+    // Settings & Timer
     function syncSettingsUI() {
       document.getElementById("set-name1").value = state.name1;
       document.getElementById("set-name2").value = state.name2;
@@ -945,15 +758,13 @@
       document.getElementById("set-color1").value = state.color1;
       document.getElementById("set-color2").value = state.color2;
       document.getElementById("set-quotes").value = state.quotes.join("\n");
-      document.getElementById("nav-brand").textContent = `${state.name1} + ${state.name2}`;
-      document.getElementById("hero-names").textContent = `${state.name1} & ${state.name2}`;
       document.getElementById("shirt1").style.background = state.color1;
       document.getElementById("shirt2").style.background = state.color2;
     }
 
     document.getElementById("save-settings-btn").addEventListener("click", () => {
-      state.name1 = document.getElementById("set-name1").value.trim() || "Darri";
-      state.name2 = document.getElementById("set-name2").value.trim() || "Tiffy";
+      state.name1 = document.getElementById("set-name1").value.trim() || "Me";
+      state.name2 = document.getElementById("set-name2").value.trim() || "Him";
       state.anniversary = document.getElementById("set-anniv").value || state.anniversary;
       state.color1 = document.getElementById("set-color1").value;
       state.color2 = document.getElementById("set-color2").value;
@@ -962,7 +773,7 @@
       saveState();
       syncSettingsUI();
       updateTimer();
-      alert("Settings saved!");
+      alert("Saved!");
     });
 
     function updateTimer() {
@@ -972,42 +783,32 @@
       const hrs = Math.floor((diff % 86400) / 3600);
       const mins = Math.floor((diff % 3600) / 60);
       const secs = diff % 60;
-      document.getElementById("stat-days").textContent = days;
-      document.getElementById("hero-sub").textContent =
-        `${days}d ${String(hrs).padStart(2, "0")}h ${String(mins).padStart(2, "0")}m ${String(secs).padStart(2, "0")}s together`;
+      document.getElementById("timer-display").innerHTML =
+        `${state.name1} &amp; ${state.name2}<br/>${days} days, ${String(hrs).padStart(2, "0")} hrs, ${String(mins).padStart(2, "0")} min, ${String(secs).padStart(2, "0")} sec`;
     }
 
-    // ---- DIARY ----
+    // Diary
     document.getElementById("diary-date").value = new Date().toISOString().slice(0, 10);
     function renderDiary() {
-      const grid = document.getElementById("diary-grid");
-      grid.innerHTML = "";
-      document.getElementById("stat-memories").textContent = state.diary.length;
-      const latestEl = document.getElementById("home-latest-memory");
-      if (state.diary.length > 0) {
-        const latest = state.diary[0];
-        latestEl.innerHTML = `<strong>${latest.title}</strong> (${latest.date})<p style="margin-top:6px;">${latest.note}</p>`;
-      } else {
-        latestEl.textContent = "Add your first memory in the Diary tab!";
-      }
+      const list = document.getElementById("diary-list");
+      list.innerHTML = "";
       state.diary.forEach(entry => {
-        const card = document.createElement("div");
-        card.className = "diary-card";
+        const row = document.createElement("div");
+        row.className = "diary-row";
         if (entry.photo) {
           const img = document.createElement("img");
           img.src = entry.photo;
-          card.appendChild(img);
+          row.appendChild(img);
         }
-        const body = document.createElement("div");
-        body.className = "diary-body";
-        body.innerHTML = `<h3>${entry.title}</h3><small>${entry.date}</small><p>${entry.note}</p>`;
+        const txt = document.createElement("div");
+        txt.className = "diary-row-text";
+        txt.innerHTML = `<strong>${entry.title}</strong> (${entry.date})<br/>${entry.note}`;
         const del = document.createElement("button");
-        del.className = "btn btn-del";
+        del.className = "swing-btn btn-del";
         del.textContent = "Delete";
         del.onclick = () => { state.diary = state.diary.filter(x => x.id !== entry.id); saveState(); renderDiary(); };
-        body.appendChild(del);
-        card.appendChild(body);
-        grid.appendChild(card);
+        row.append(txt, del);
+        list.appendChild(row);
       });
     }
 
@@ -1019,8 +820,7 @@
       if (!title) return alert("Please enter a memory title!");
       const addEntry = (photoData) => {
         state.diary.unshift({ id: Date.now(), title, date, note, photo: photoData });
-        saveState();
-        renderDiary();
+        saveState(); renderDiary();
         document.getElementById("diary-title").value = "";
         document.getElementById("diary-note").value = "";
         document.getElementById("diary-photo").value = "";
@@ -1029,49 +829,29 @@
         const reader = new FileReader();
         reader.onload = () => addEntry(reader.result);
         reader.readAsDataURL(file);
-      } else {
-        addEntry("");
-      }
+      } else { addEntry(""); }
     });
 
-    // ---- CALENDAR ----
+    // Calendar
     function renderCalendar() {
       const list = document.getElementById("cal-list");
-      const homeList = document.getElementById("home-upcoming-dates");
       list.innerHTML = "";
-      homeList.innerHTML = "";
       const today = new Date();
       today.setHours(0, 0, 0, 0);
-      const sorted = [...state.dates].sort((a, b) => a.date.localeCompare(b.date));
-      let nextUpcoming = null;
-      sorted.forEach(item => {
+      [...state.dates].sort((a, b) => a.date.localeCompare(b.date)).forEach(item => {
         const target = new Date(item.date + "T00:00:00");
         const diffDays = Math.round((target - today) / 86400000);
-        if (diffDays >= 0 && !nextUpcoming) nextUpcoming = { ...item, diffDays };
-        const badgeText = diffDays === 0 ? "TODAY!" : diffDays > 0 ? `in ${diffDays} days` : `${Math.abs(diffDays)} days ago`;
+        const countdown = diffDays === 0 ? "TODAY!" : diffDays > 0 ? `in ${diffDays} days` : `${Math.abs(diffDays)} days ago`;
         const li = document.createElement("li");
         li.className = "cal-item";
-        li.innerHTML = `<span><strong>${item.label}</strong> &middot; ${item.date}</span>`;
-        const right = document.createElement("span");
-        right.style.display = "flex"; right.style.gap = "8px"; right.style.alignItems = "center";
-        const badge = document.createElement("span"); badge.className = "badge"; badge.textContent = badgeText;
-        const del = document.createElement("button"); del.className = "btn btn-del"; del.textContent = "X";
+        li.innerHTML = `<span>${item.date} &nbsp;&mdash;&nbsp; ${item.label} &nbsp;(${countdown})</span>`;
+        const del = document.createElement("button");
+        del.className = "swing-btn btn-del";
+        del.textContent = "X";
         del.onclick = () => { state.dates = state.dates.filter(d => d.id !== item.id); saveState(); renderCalendar(); };
-        right.append(badge, del);
-        li.appendChild(right);
+        li.appendChild(del);
         list.appendChild(li);
-        if (homeList.children.length < 3 && diffDays >= 0) {
-          const hli = document.createElement("li");
-          hli.className = "cal-item";
-          hli.innerHTML = `<strong>${item.label}</strong><span class="badge">${badgeText}</span>`;
-          homeList.appendChild(hli);
-        }
       });
-      document.getElementById("stat-next-date").textContent =
-        nextUpcoming ? (nextUpcoming.diffDays === 0 ? "Today!" : `${nextUpcoming.diffDays}d`) : "--";
-      if (homeList.children.length === 0) {
-        homeList.innerHTML = `<li style="color:var(--muted);font-size:20px;">No upcoming dates yet!</li>`;
-      }
     }
 
     document.getElementById("add-cal-btn").addEventListener("click", () => {
@@ -1079,24 +859,17 @@
       const label = document.getElementById("cal-label").value.trim();
       if (!date || !label) return alert("Enter both a date and event name!");
       state.dates.push({ id: Date.now(), date, label });
-      saveState();
-      renderCalendar();
+      saveState(); renderCalendar();
       document.getElementById("cal-label").value = "";
     });
 
-    // ---- INIT ----
-    syncSettingsUI();
-    updateTimer();
-    renderDiary();
-    renderCalendar();
+    syncSettingsUI(); updateTimer(); renderDiary(); renderCalendar();
     setInterval(updateTimer, 1000);
 
-    // ---- INTERACTIVE CHARACTER ROUTINES ----
-    const p1 = document.getElementById("p1");
-    const p2 = document.getElementById("p2");
-    const bubble = document.getElementById("bubble");
-    const heart = document.getElementById("heart");
-    let x1 = 220, x2 = 340, dir1 = 1, dir2 = -1, mode = "routine", modeTimer = 0, bob = 0;
+    // Character Animation Loop
+    const p1 = document.getElementById("p1"), p2 = document.getElementById("p2");
+    const bubble = document.getElementById("bubble"), heart = document.getElementById("heart");
+    let x1 = 220, x2 = 420, dir1 = 1, dir2 = -1, mode = "routine", modeTimer = 0, bob = 0;
 
     function triggerCuddle() {
       mode = "cuddle";
@@ -1114,53 +887,39 @@
       bob++;
       const spotX = window.innerWidth * 0.54;
       const maxW = Math.max(240, window.innerWidth - 60);
-
       if (modeTimer > 0) {
         modeTimer--;
-        if (modeTimer === 0) {
-          mode = "routine";
-          bubble.style.display = "none";
-          heart.style.display = "none";
-        }
+        if (modeTimer === 0) { mode = "routine"; bubble.style.display = "none"; heart.style.display = "none"; }
       } else if (currentSky !== "night" && Math.random() < 0.008) {
         triggerCuddle();
       }
 
       if (mode === "cuddle") {
-        p1.classList.remove("sleeping");
-        p2.classList.remove("sleeping");
+        p1.classList.remove("sleeping"); p2.classList.remove("sleeping");
         const mid = (x1 + x2) / 2;
         if (x1 < mid - 18) x1 += 2;
         if (x2 > mid + 18) x2 -= 2;
         p1.style.bottom = (bob % 16 < 8 ? 24 : 28) + "px";
         p2.style.bottom = (bob % 16 < 8 ? 28 : 24) + "px";
-        bubble.style.left = (mid - 16) + "px";
+        bubble.style.left = (mid - 20) + "px";
         heart.style.left = (mid + 8) + "px";
       } else if (currentSky === "night") {
-        p1.classList.add("sleeping");
-        p2.classList.add("sleeping");
-        x1 = spotX - 36;
-        x2 = spotX + 8;
-        p1.style.bottom = "18px";
-        p2.style.bottom = "18px";
+        p1.classList.add("sleeping"); p2.classList.add("sleeping");
+        x1 = spotX - 36; x2 = spotX + 8;
+        p1.style.bottom = "18px"; p2.style.bottom = "18px";
       } else if (currentSky === "day") {
-        p1.classList.remove("sleeping");
-        p2.classList.remove("sleeping");
-        x1 = spotX - 42;
-        x2 = spotX + 14;
+        p1.classList.remove("sleeping"); p2.classList.remove("sleeping");
+        x1 = spotX - 42; x2 = spotX + 14;
         p1.style.bottom = (bob % 24 < 12 ? 32 : 34) + "px";
         p2.style.bottom = (bob % 24 < 12 ? 34 : 32) + "px";
       } else {
-        p1.classList.remove("sleeping");
-        p2.classList.remove("sleeping");
-        x1 += dir1 * 1.6;
-        x2 += dir2 * 1.6;
+        p1.classList.remove("sleeping"); p2.classList.remove("sleeping");
+        x1 += dir1 * 1.6; x2 += dir2 * 1.6;
         if (x1 < 140 || x1 > maxW) dir1 *= -1;
         if (x2 < 140 || x2 > maxW) dir2 *= -1;
         p1.style.bottom = (bob % 16 < 8 ? 24 : 28) + "px";
         p2.style.bottom = (bob % 16 < 8 ? 28 : 24) + "px";
       }
-
       p1.style.left = x1 + "px";
       p2.style.left = x2 + "px";
     }, 50);
