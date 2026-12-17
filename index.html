@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Pixel Story</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+
+    :root {
+      --bg-top: #82c8ff;
+      --bg-bottom: #d2f0ff;
+      --grass: #5faf5f;
+      --dirt: #825f41;
+      --card-bg: rgba(255, 250, 240, 0.92);
+      --border: #463250;
+      --accent: #ff82a9;
+      --text: #2d1e32;
+    }
+
+    body[data-sky="morning"] {
+      --bg-top: #ffbe96;
+      --bg-bottom: #ffebc8;
+      --grass: #6ab56a;
+      --dirt: #8c6645;
+    }
+    body[data-sky="day"] {
+      --bg-top: #82c8ff;
+      --bg-bottom: #d2f0ff;
+      --grass: #5faf5f;
+      --dirt: #825f41;
+    }
+    body[data-sky="sunset"] {
+      --bg-top: #784b8c;
+      --bg-bottom: #ff916e;
+      --grass: #4e8c57;
+      --dirt: #694933;
+    }
+    body[data-sky="night"] {
+      --bg-top: #191637;
+      --bg-bottom: #372d5f;
+      --grass: #234632;
+      --dirt: #2d231e;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'VT323', monospace;
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(to bottom, var(--bg-top), var(--bg-bottom));
+      overflow-x: hidden;
+      transition: background 0.6s ease;
+    }
+
+    /* Sky decorations */
+    #sky-decor {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .celestial {
+      position: absolute;
+      top: 64px;
+      right: 10%;
+      width: 48px;
+      height: 48px;
+      background: #ffeb78;
+      box-shadow: 0 0 0 6px rgba(255, 235, 120, 0.35);
+    }
+    body[data-sky="night"] .celestial {
+      background: #fff5c8;
+      box-shadow: 0 0 18px rgba(255, 245, 200, 0.7);
+    }
+    body[data-sky="sunset"] .celestial {
+      top: 42%;
+      background: #ff9d5c;
+      box-shadow: 0 0 24px rgba(255, 157, 92, 0.6);
+    }
+    .star {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: #fff;
+      opacity: 0;
+    }
+    body[data-sky="night"] .star {
+      opacity: 0.9;
+      animation: twinkle 2s infinite alternate;
+    }
+    @keyframes twinkle {
+      from { opacity: 0.3; }
+      to { opacity: 1; }
+    }
+
+    /* Top Bar */
+    header {
+      position: relative;
+      z-index: 2;
+      background: #2a223c;
+      color: #fff;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 4px solid #1a1426;
+    }
+    header h1 {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 14px;
+      letter-spacing: 1px;
+    }
+    .sky-control {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 18px;
+    }
+    select, input, textarea, button {
+      font-family: 'VT323', monospace;
+      font-size: 18px;
+      border: 3px solid var(--border);
+      background: #fffaf0;
+      color: var(--text);
+      padding: 4px 10px;
+      outline: none;
+    }
+    button {
+      background: #ffe0b2;
+      cursor: pointer;
+      font-weight: bold;
+      box-shadow: 3px 3px 0 var(--border);
+    }
+    button:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--border);
+    }
+
+    /* Tabs */
+    nav.tabs {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      gap: 6px;
+      padding: 12px 16px 0;
+      max-width: 900px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .tab-btn {
+      flex: 1;
+      text-align: center;
+      padding: 8px 12px;
+      background: rgba(255, 224, 178, 0.78);
+      border: 4px solid var(--border);
+      border-bottom: none;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 11px;
+      box-shadow: none;
+    }
+    .tab-btn.active {
+      background: var(--card-bg);
+      transform: translateY(4px);
+      padding-bottom: 12px;
+    }
+
+    /* Main Content */
+    main {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      max-width: 900px;
+      width: 100%;
+      margin: 0 auto 140px;
+      padding: 0 16px;
+    }
+    .tab-panel {
+      display: none;
+      background: var(--card-bg);
+      border: 4px solid var(--border);
+      padding: 24px;
+      box-shadow: 6px 6px 0 rgba(45, 30, 50, 0.25);
+    }
+    .tab-panel.active { display: block; }
+
+    /* Home */
+    .home-box {
+      text-align: center;
+      padding: 28px 10px;
+    }
+    .couple-names {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 20px;
+      margin-bottom: 18px;
+      color: #b43c64;
+    }
+    .timer {
+      font-size: 32px;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+    .sub-note {
+      font-size: 20px;
+      opacity: 0.85;
+    }
+
+    /* Forms & Lists */
+    .form-grid {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .form-row > * { flex: 1; min-width: 160px; }
+
+    .diary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .polaroid {
+      background: #fff;
+      border: 3px solid var(--border);
+      padding: 10px;
+      box-shadow: 4px 4px 0 rgba(45, 30, 50, 0.18);
+    }
+    .polaroid img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border: 2px solid var(--border);
+      margin-bottom: 8px;
+      display: block;
+    }
+    .polaroid h3 { font-size: 22px; margin-bottom: 2px; }
+    .polaroid small { opacity: 0.7; display: block; margin-bottom: 6px; }
+    .polaroid p { font-size: 18px; line-height: 1.25; }
+
+    .cal-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .cal-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      border: 3px solid var(--border);
+      background: #fff;
+      font-size: 20px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      background: #ffe0b2;
+      border: 2px solid var(--border);
+      padding: 2px 8px;
+      font-size: 17px;
+    }
+
+    /* Pixel Stage */
+    #stage {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 120px;
+      z-index: 3;
+      cursor: pointer;
+    }
+    .ground-grass {
+      position: absolute;
+      bottom: 32px;
+      left: 0;
+      right: 0;
+      height: 54px;
+      background: var(--grass);
+      border-top: 4px solid var(--border);
+    }
+    .ground-dirt {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 32px;
+      background: var(--dirt);
+    }
+    .sprite {
+      position: absolute;
+      bottom: 48px;
+      width: 28px;
+      height: 54px;
+      transition: bottom 0.15s ease;
+    }
+    .sprite .hair { position: absolute; top: 0; left: 2px; width: 24px; height: 12px; background: #3c281e; }
+    .sprite .face { position: absolute; top: 12px; left: 4px; width: 20px; height: 14px; background: #ffdcba; }
+    .sprite .eye { position: absolute; top: 17px; width: 3px; height: 4px; background: #000; }
+    .sprite .eye.l { left: 8px; }
+    .sprite .eye.r { right: 8px; }
+    .sprite .shirt { position: absolute; top: 26px; left: 4px; width: 20px; height: 18px; }
+    .sprite .leg { position: absolute; top: 44px; width: 6px; height: 10px; background: #323246; }
+    .sprite .leg.l { left: 6px; }
+    .sprite .leg.r { right: 6px; }
+
+    #bubble {
+      position: absolute;
+      bottom: 112px;
+      background: #fff;
+      border: 3px solid #000;
+      padding: 2px 10px;
+      font-size: 18px;
+      display: none;
+      white-space: nowrap;
+    }
+    #heart {
+      position: absolute;
+      bottom: 108px;
+      color: #ff4678;
+      font-size: 22px;
+      display: none;
+    }
+    .del-btn {
+      font-size: 15px;
+      padding: 2px 6px;
+      background: #ffcdd2;
+      box-shadow: none;
+    }
+  </style>
+</head>
+<body data-sky="day">
+
+  <div id="sky-decor">
+    <div class="celestial"></div>
+  </div>
+
+  <header>
+    <h1>Our Pixel Story</h1>
+    <div class="sky-control">
+      <label for="sky-select">Sky:</label>
+      <select id="sky-select">
+        <option value="auto">Auto</option>
+        <option value="morning">Morning</option>
+        <option value="day">Day</option>
+        <option value="sunset">Sunset</option>
+        <option value="night">Night</option>
+      </select>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="home">Home</button>
+    <button class="tab-btn" data-tab="diary">Diary</button>
+    <button class="tab-btn" data-tab="calendar">Calendar</button>
+    <button class="tab-btn" data-tab="settings">Settings</button>
+  </nav>
+
+  <main>
+    <!-- HOME TAB -->
+    <section id="tab-home" class="tab-panel active">
+      <div class="home-box">
+        <div class="couple-names" id="display-names">Me &amp; Him</div>
+        <div class="timer" id="live-timer">Loading...</div>
+        <p class="sub-note">Click our mini pixel selves at the bottom to make us cuddle!</p>
+      </div>
+    </section>
+
+    <!-- DIARY TAB -->
+    <section id="tab-diary" class="tab-panel">
+      <h2>Digital Diary &amp; Scrapbook</h2>
+      <div class="form-grid" style="margin-top:10px;">
+        <div class="form-row">
+          <input type="text" id="diary-title" placeholder="Memory title (e.g. Coffee Date)" />
+          <input type="date" id="diary-date" />
+        </div>
+        <textarea id="diary-note" rows="2" placeholder="Write a little note about today..."></textarea>
+        <div class="form-row" style="align-items:center;">
+          <input type="file" id="diary-photo" accept="image/*" />
+          <button id="add-diary-btn">+ Add Memory</button>
+        </div>
+      </div>
+      <div class="diary-grid" id="diary-grid"></div>
+    </section>
+
+    <!-- CALENDAR TAB -->
+    <section id="tab-calendar" class="tab-panel">
+      <h2>Special Dates Calendar</h2>
+      <div class="form-row" style="margin-top:10px;">
+        <input type="date" id="cal-date" />
+        <input type="text" id="cal-label" placeholder="Event name (e.g. Anniversary)" />
+        <button id="add-cal-btn">+ Add Date</button>
+      </div>
+      <ul class="cal-list" id="cal-list"></ul>
+    </section>
+
+    <!-- SETTINGS TAB -->
+    <section id="tab-settings" class="tab-panel">
+      <h2>Settings &amp; Characters</h2>
+      <div class="form-grid" style="margin-top:12px;">
+        <div class="form-row">
+          <label>Your Name:<br /><input type="text" id="set-name1" /></label>
+          <label>Partner's Name:<br /><input type="text" id="set-name2" /></label>
+        </div>
+        <div class="form-row">
+          <label>Anniversary Date:<br /><input type="date" id="set-anniv" /></label>
+          <label>Your Outfit:<br /><input type="color" id="set-color1" style="height:40px;width:100%;" /></label>
+          <label>Partner's Outfit:<br /><input type="color" id="set-color2" style="height:40px;width:100%;" /></label>
+        </div>
+        <button id="save-settings-btn">Save Settings</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Interactive Pixel Characters Stage -->
+  <div id="stage" title="Click us!">
+    <div class="ground-grass"></div>
+    <div class="ground-dirt"></div>
+    <div id="bubble"></div>
+    <div id="heart">&hearts;</div>
+    <div class="sprite" id="p1">
+      <div class="hair"></div><div class="face"></div>
+      <div class="eye l"></div><div class="eye r"></div>
+      <div class="shirt" id="shirt1"></div>
+      <div class="leg l"></div><div class="leg r"></div>
+    </div>
+    <div class="sprite" id="p2">
+      <div class="hair"></div><div class="face"></div>
+      <div class="eye l"></div><div class="eye r"></div>
+      <div class="shirt" id="shirt2"></div>
+      <div class="leg l"></div><div class="leg r"></div>
+    </div>
+  </div>
+
+  <script>
+    // ---- STATE (persisted in localStorage) ----
+    const DEFAULT_STATE = {
+      name1: "Me",
+      name2: "Him",
+      anniversary: "2024-06-14",
+      color1: "#ff82a9",
+      color2: "#73b4ff",
+      sky: "auto",
+      diary: [
+        {
+          id: 1,
+          title: "First Coffee Date",
+          date: "2026-11-16",
+          note: "We talked for 3 hours straight!",
+          photo: ""
+        }
+      ],
+      dates: [
+        { id: 1, date: "2026-06-14", label: "Our Anniversary" },
+        { id: 2, date: "2027-02-14", label: "Valentine's Day" }
+      ]
+    };
+
+    let state = JSON.parse(localStorage.getItem("ourPixelStory") || "null") || DEFAULT_STATE;
+    const saveState = () => localStorage.setItem("ourPixelStory", JSON.stringify(state));
+
+    // ---- TABS ----
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // ---- SKY LIGHTING & STARS ----
+    const skyDecor = document.getElementById("sky-decor");
+    for (let i = 0; i < 38; i++) {
+      const s = document.createElement("div");
+      s.className = "star";
+      s.style.left = Math.random() * 100 + "%";
+      s.style.top = Math.random() * 55 + "%";
+      s.style.animationDelay = (Math.random() * 2) + "s";
+      skyDecor.appendChild(s);
+    }
+
+    const skySelect = document.getElementById("sky-select");
+    skySelect.value = state.sky || "auto";
+    function applySky() {
+      let mode = skySelect.value;
+      if (mode === "auto") {
+        const h = new Date().getHours();
+        mode = h >= 5 && h < 10 ? "morning" : h >= 10 && h < 17 ? "day" : h >= 17 && h < 20 ? "sunset" : "night";
+      }
+      document.body.setAttribute("data-sky", mode);
+    }
+    skySelect.addEventListener("change", () => {
+      state.sky = skySelect.value;
+      saveState();
+      applySky();
+    });
+    applySky();
+
+    // ---- SETTINGS & LIVE TIMER ----
+    function syncSettingsUI() {
+      document.getElementById("set-name1").value = state.name1;
+      document.getElementById("set-name2").value = state.name2;
+      document.getElementById("set-anniv").value = state.anniversary;
+      document.getElementById("set-color1").value = state.color1;
+      document.getElementById("set-color2").value = state.color2;
+      document.getElementById("display-names").textContent = `${state.name1} & ${state.name2}`;
+      document.getElementById("shirt1").style.background = state.color1;
+      document.getElementById("shirt2").style.background = state.color2;
+    }
+
+    document.getElementById("save-settings-btn").addEventListener("click", () => {
+      state.name1 = document.getElementById("set-name1").value.trim() || "Me";
+      state.name2 = document.getElementById("set-name2").value.trim() || "Him";
+      state.anniversary = document.getElementById("set-anniv").value || state.anniversary;
+      state.color1 = document.getElementById("set-color1").value;
+      state.color2 = document.getElementById("set-color2").value;
+      saveState();
+      syncSettingsUI();
+      updateTimer();
+      alert("Settings saved!");
+    });
+
+    function updateTimer() {
+      const start = new Date(state.anniversary + "T00:00:00");
+      const diff = Math.max(0, Math.floor((Date.now() - start.getTime()) / 1000));
+      const days = Math.floor(diff / 86400);
+      const hrs = Math.floor((diff % 86400) / 3600);
+      const mins = Math.floor((diff % 3600) / 60);
+      const secs = diff % 60;
+      document.getElementById("live-timer").textContent =
+        `${days} days, ${String(hrs).padStart(2, "0")} hrs, ${String(mins).padStart(2, "0")} min, ${String(secs).padStart(2, "0")} sec`;
+    }
+    syncSettingsUI();
+    updateTimer();
+    setInterval(updateTimer, 1000);
+
+    // ---- DIARY ----
+    document.getElementById("diary-date").value = new Date().toISOString().slice(0, 10);
+    function renderDiary() {
+      const grid = document.getElementById("diary-grid");
+      grid.innerHTML = "";
+      state.diary.forEach(entry => {
+        const card = document.createElement("div");
+        card.className = "polaroid";
+        if (entry.photo) {
+          const img = document.createElement("img");
+          img.src = entry.photo;
+          card.appendChild(img);
+        }
+        const h3 = document.createElement("h3");
+        h3.textContent = entry.title;
+        const small = document.createElement("small");
+        small.textContent = entry.date;
+        const p = document.createElement("p");
+        p.textContent = entry.note;
+        const del = document.createElement("button");
+        del.className = "del-btn";
+        del.style.marginTop = "8px";
+        del.textContent = "Delete";
+        del.onclick = () => {
+          state.diary = state.diary.filter(x => x.id !== entry.id);
+          saveState();
+          renderDiary();
+        };
+        card.append(h3, small, p, del);
+        grid.appendChild(card);
+      });
+    }
+
+    document.getElementById("add-diary-btn").addEventListener("click", () => {
+      const title = document.getElementById("diary-title").value.trim();
+      const date = document.getElementById("diary-date").value;
+      const note = document.getElementById("diary-note").value.trim();
+      const file = document.getElementById("diary-photo").files[0];
+      if (!title) return alert("Please enter a memory title!");
+
+      const addEntry = (photoData) => {
+        state.diary.unshift({ id: Date.now(), title, date, note, photo: photoData });
+        saveState();
+        renderDiary();
+        document.getElementById("diary-title").value = "";
+        document.getElementById("diary-note").value = "";
+        document.getElementById("diary-photo").value = "";
+      };
+
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = () => addEntry(reader.result);
+        reader.readAsDataURL(file);
+      } else {
+        addEntry("");
+      }
+    });
+    renderDiary();
+
+    // ---- CALENDAR ----
+    function renderCalendar() {
+      const list = document.getElementById("cal-list");
+      list.innerHTML = "";
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      [...state.dates].sort((a, b) => a.date.localeCompare(b.date)).forEach(item => {
+        const target = new Date(item.date + "T00:00:00");
+        const diffDays = Math.round((target - today) / 86400000);
+        const badgeText = diffDays === 0 ? "TODAY!" : diffDays > 0 ? `in ${diffDays} days` : `${Math.abs(diffDays)} days ago`;
+
+        const li = document.createElement("li");
+        li.className = "cal-item";
+        li.innerHTML = `<span><strong>${item.label}</strong> — ${item.date}</span>`;
+        const right = document.createElement("span");
+        right.style.display = "flex";
+        right.style.gap = "8px";
+        right.style.alignItems = "center";
+        const badge = document.createElement("span");
+        badge.className = "badge";
+        badge.textContent = badgeText;
+        const del = document.createElement("button");
+        del.className = "del-btn";
+        del.textContent = "X";
+        del.onclick = () => {
+          state.dates = state.dates.filter(d => d.id !== item.id);
+          saveState();
+          renderCalendar();
+        };
+        right.append(badge, del);
+        li.appendChild(right);
+        list.appendChild(li);
+      });
+    }
+
+    document.getElementById("add-cal-btn").addEventListener("click", () => {
+      const date = document.getElementById("cal-date").value;
+      const label = document.getElementById("cal-label").value.trim();
+      if (!date || !label) return alert("Enter both a date and event name!");
+      state.dates.push({ id: Date.now(), date, label });
+      saveState();
+      renderCalendar();
+      document.getElementById("cal-label").value = "";
+    });
+    renderCalendar();
+
+    // ---- INTERACTIVE PIXEL CHARACTERS ----
+    const p1 = document.getElementById("p1");
+    const p2 = document.getElementById("p2");
+    const bubble = document.getElementById("bubble");
+    const heart = document.getElementById("heart");
+    const quotes = ["I love u!", "Cuddle?", "Pizza later?", "Cute!!", "Missing u!", "<3"];
+
+    let x1 = 120, x2 = 260, dir1 = 1, dir2 = -1;
+    let mode = "walk", modeTimer = 0, bob = 0;
+
+    function triggerCuddle() {
+      mode = "cuddle";
+      modeTimer = 90;
+      bubble.textContent = quotes[Math.floor(Math.random() * quotes.length)];
+      bubble.style.display = "block";
+      heart.style.display = "block";
+    }
+    document.getElementById("stage").addEventListener("click", triggerCuddle);
+
+    setInterval(() => {
+      bob++;
+      const maxW = Math.max(200, window.innerWidth - 60);
+      if (modeTimer > 0) {
+        modeTimer--;
+        if (modeTimer === 0) {
+          mode = "walk";
+          bubble.style.display = "none";
+          heart.style.display = "none";
+        }
+      } else if (Math.random() < 0.01) {
+        triggerCuddle();
+      }
+
+      if (mode === "walk") {
+        x1 += dir1 * 1.6;
+        x2 += dir2 * 1.6;
+        if (x1 < 20 || x1 > maxW) dir1 *= -1;
+        if (x2 < 20 || x2 > maxW) dir2 *= -1;
+      } else {
+        const mid = (x1 + x2) / 2;
+        if (x1 < mid - 18) x1 += 1.6;
+        if (x2 > mid + 18) x2 -= 1.6;
+        const cx = (x1 + x2) / 2;
+        bubble.style.left = (cx - 10) + "px";
+        heart.style.left = (cx + 8) + "px";
+      }
+
+      const b1 = (bob % 16 < 8) ? 48 : 52;
+      const b2 = (bob % 16 < 8) ? 52 : 48;
+      p1.style.left = x1 + "px";
+      p2.style.left = x2 + "px";
+      p1.style.bottom = b1 + "px";
+      p2.style.bottom = b2 + "px";
+    }, 50);
+  </script>
+</body>
+</html>
